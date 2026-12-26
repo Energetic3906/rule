@@ -76,6 +76,27 @@ jobs:
         cat merged_ipv4.txt merged_ipv6.txt | sort -u > CN-ip-cidr.txt
         rm merged_ipv4.txt merged_ipv6.txt
 
+        # 排除指定的 IP/网段（支持单个 IP、IPv4/IPv6 CIDR）
+        python3 - << 'PYEOF'
+        from netaddr import IPSet
+
+        EXCLUDE_IPS = [
+            # "1.2.4.0/24",
+            # "1.12.3.4",
+            # "2001:db8::/32",
+            94.118.188.0/23
+        ]
+
+        if EXCLUDE_IPS:
+            with open("CN-ip-cidr.txt") as f:
+                cn_ips = IPSet(line.strip() for line in f if line.strip())
+            result = cn_ips - IPSet(EXCLUDE_IPS)
+            cidrs = list(result.iter_cidrs())
+            with open("CN-ip-cidr.txt", "w") as f:
+                f.writelines(f"{cidr}\n" for cidr in cidrs)
+            print(f"Excluded {len(EXCLUDE_IPS)} item(s), remaining {len(cidrs)} CIDRs")
+        PYEOF
+
     - name: Convert txt/yaml to mrs
       run: |
         mihomo convert-ruleset ipcidr text CN-ip-cidr.txt CN-ip-cidr.mrs
