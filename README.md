@@ -12,6 +12,7 @@
 | `rules/Apple.list` | 苹果全量规则（含 CDN、CN、Apple Intelligence、IP `no-resolve`） |
 | `rules/Apple_AI.list` | Apple Intelligence（可选覆盖） |
 | `rules/Apple_CN.list` | 云上贵州及国区地图（可选覆盖） |
+| `rules/AI.list` | 主流 AI 服务规则（含 ChatGPT Voice IP 与 ASN `no-resolve`） |
 | `rules/Lan.list` | 路由器及局域网保留域名 |
 | `rules/Lan_IP.list` / `Lan_IP.mrs` | 私有与保留 IP（不含 `198.18.0.0/15`） |
 | `rules/CN-ip-cidr.mrs` / `Country.mmdb` | 中国大陆 IPv4/IPv6（附 `all_cn.txt` / `all_cn_ipv6.txt`） |
@@ -27,11 +28,12 @@
 ```ini
 # 非 IP 规则
 RULE-SET,https://raw.githubusercontent.com/Energetic3906/rule/main/rules/Reject_Drop.list,REJECT-DROP,pre-matching
-RULE-SET,https://raw.githubusercontent.com/Energetic3906/rule/main/rules/Reject_NoDrop.list,REJECT-NO-DROP
-RULE-SET,https://raw.githubusercontent.com/Energetic3906/rule/main/rules/Reject.list,REJECT,extended-matching
+RULE-SET,https://raw.githubusercontent.com/Energetic3906/rule/main/rules/Reject_NoDrop.list,REJECT-NO-DROP,pre-matching
+RULE-SET,https://raw.githubusercontent.com/Energetic3906/rule/main/rules/Reject.list,REJECT,pre-matching
 RULE-SET,https://raw.githubusercontent.com/Energetic3906/rule/main/rules/Reject_Rules.list,REJECT,extended-matching
 
-# Apple
+# AI & Apple
+RULE-SET,https://raw.githubusercontent.com/Energetic3906/rule/main/rules/AI.list,AI
 RULE-SET,https://raw.githubusercontent.com/Energetic3906/rule/main/rules/Apple.list,Apple
 
 # LAN

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T05:51:17Z",
+  "updated_at": "2027-01-02T06:35:44Z",
   "sources": {
     "List/domainset/reject.conf": {
       "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/reject.conf",
@@ -56,6 +56,16 @@
       "count": 11,
       "sha256": "a8bf5ca4c5efbb8faafcf5e012319b9df183093aa1d39dfe3f339be95d7a69b2"
     },
+    "List/non_ip/ai.conf": {
+      "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/ai.conf",
+      "count": 61,
+      "sha256": "0a9e0ca7dba5142ca9027a18b4f8dcada585605d218196bd28d7ac895a9f83a8"
+    },
+    "List/ip/ai.conf": {
+      "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/ip/ai.conf",
+      "count": 854,
+      "sha256": "5d0063d282edad19846b238d57af942a629b8b922ba46c84a817c15f7ba2f69d"
+    },
     "apple.china.conf": {
       "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/apple.china.conf",
       "count": 161,
@@ -76,8 +86,8 @@
       "sha256": "284d58b3e2f57a65e50386890ac64e6ef7b02635c3388f96d7ff86e07a73e00f"
     },
     "Reject_Rules.list": {
-      "count": 252,
-      "sha256": "ad813f7cc4c14eac3b79893ee4ff63cf855340abca1e843f6a2e31f1de6a2fbe"
+      "count": 250,
+      "sha256": "c7198bc1891870833925e0d4381f12d0b6ea1716a37ea49d05172c569ea2ee9a"
     },
     "Reject_IP.list": {
       "count": 780,
@@ -102,6 +112,10 @@
     "Lan_IP.list": {
       "count": 15,
       "sha256": "79375c4e694989b96830a645734b14cf13c87ce346c377d37366e7f0e3801c84"
+    },
+    "AI.list": {
+      "count": 918,
+      "sha256": "b9cc5701c0398189b564be9462479b3d3ad79f0aa14bf1578354b693ad15d283"
     }
   },
   "warnings": []

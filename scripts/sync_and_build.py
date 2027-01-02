@@ -76,6 +76,17 @@ LAN_EXTRA_IPV6 = [
     "::/128",
 ]
 
+# Extra AI domains & Android app processes merged into rules/AI.list
+AI_EXTRA_SUFFIXES = [
+    "oaiusercontent.com",
+    "claudeusercontent.com",
+]
+AI_EXTRA_PROCESSES = [
+    "ai.perplexity.app.android",
+    "com.anthropic.claude",
+    "com.openai.chatgpt",
+]
+
 # Minimum expected rule counts for safety circuit-breaker
 SUKKA_SOURCES: dict[str, int] = {
     "List/domainset/reject.conf": 80_000,
@@ -89,6 +100,8 @@ SUKKA_SOURCES: dict[str, int] = {
     "List/ip/apple_services.conf": 5,
     "List/non_ip/lan.conf": 30,
     "List/ip/lan.conf": 8,
+    "List/non_ip/ai.conf": 30,
+    "List/ip/ai.conf": 50,
 }
 
 HEADERS = {
@@ -797,6 +810,63 @@ def main() -> int:
         )
     else:
         print("[WARN] Skipping LAN group update due to incomplete upstream fetch; keeping existing files.")
+
+    # 6b. Build AI group (unified universal AI.list; all IP/ASN carry no-resolve)
+    if have_all(["List/non_ip/ai.conf", "List/ip/ai.conf"]):
+        ai_doms: set[str] = set()
+        ai_sufs: set[str] = set(AI_EXTRA_SUFFIXES)
+        ai_other: list[str] = []
+        ai_procs: set[str] = set(AI_EXTRA_PROCESSES)
+        ai_v4: set[str] = set()
+        ai_v6: set[str] = set()
+        ai_asns: set[str] = set()
+
+        for rtype, val, flags in parse_classical(fetched["List/non_ip/ai.conf"]):
+            if rtype == "URL-REGEX" or "PROTOCOL," in val.upper():
+                continue
+            if rtype == "DOMAIN":
+                ai_doms.add(norm_domain(val))
+            elif rtype == "DOMAIN-SUFFIX":
+                ai_sufs.add(norm_domain(val))
+            elif rtype in ("DOMAIN-KEYWORD", "DOMAIN-WILDCARD"):
+                ai_other.append(f"{rtype},{val.lower()}")
+            elif rtype == "PROCESS-NAME":
+                ai_procs.add(val)
+            elif rtype in ("AND", "OR", "NOT"):
+                ai_other.append(f"{rtype},{val}")
+
+        for rtype, val, _ in parse_classical(fetched["List/ip/ai.conf"]):
+            if rtype in ("IP-CIDR", "IP-CIDR6"):
+                net = ipaddress.ip_network(val.strip(), strict=False)
+                if net.version == 4:
+                    ai_v4.add(str(net))
+                else:
+                    ai_v6.add(str(net))
+            elif rtype == "IP-ASN":
+                ai_asns.add(val.strip())
+
+        clean_ai_doms, clean_ai_sufs = dedupe_domains(ai_doms, ai_sufs)
+        ai_lines = sort_rule_lines(
+            [f"DOMAIN,{d}" for d in clean_ai_doms]
+            + [f"DOMAIN-SUFFIX,{s}" for s in clean_ai_sufs]
+            + ai_other
+            + [f"PROCESS-NAME,{p}" for p in ai_procs]
+            + [f"IP-CIDR,{c},no-resolve" for c in ai_v4]
+            + [f"IP-CIDR6,{c},no-resolve" for c in ai_v6]
+            + [f"IP-ASN,{a},no-resolve" for a in ai_asns]
+        )
+        write_list(
+            RULES_DIR / "AI.list",
+            ai_lines,
+            "AI",
+            "AI services unified ruleset.",
+            ["SukkaW/Surge List/non_ip/ai.conf", "SukkaW/Surge List/ip/ai.conf"],
+            "AGPL-3.0",
+            now_iso,
+            manifest_outputs,
+        )
+    else:
+        print("[WARN] Skipping AI group update due to incomplete upstream fetch; keeping existing files.")
 
     # 7. Optional MRS staging inputs (for CI `mihomo convert-ruleset`)
     if args.mrs_staging:

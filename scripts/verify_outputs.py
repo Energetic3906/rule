@@ -68,7 +68,7 @@ def main() -> int:
     errors: list[str] = []
 
     # 1. File existence, minimum counts, no HTML
-    ROOT_OLD_FILES = ("all_cn.txt", "all_cn_ipv6.txt", "CN-ip-cidr.mrs", "Country.mmdb", "geosite.list", "adblock.yaml")
+    ROOT_OLD_FILES = ("all_cn.txt", "all_cn_ipv6.txt", "CN-ip-cidr.mrs", "Country.mmdb", "geosite.list", "adblock.yaml", "Ai.list")
     leftovers = [f for f in ROOT_OLD_FILES if (ROOT / f).exists()]
     if leftovers:
         fail(f"Legacy auto-built files still in root: {leftovers}", errors)
@@ -84,6 +84,7 @@ def main() -> int:
         RULES_DIR / "Apple.list": 60,
         RULES_DIR / "Apple_AI.list": 4,
         RULES_DIR / "Apple_CN.list": 8,
+        RULES_DIR / "AI.list": 100,
         RULES_DIR / "Lan.list": 45,
         RULES_DIR / "Lan_IP.list": 15,
         RULES_DIR / "all_cn.txt": 3000,
@@ -186,6 +187,15 @@ def main() -> int:
     else:
         ok("Reject_Rules.list vs Reject.list: 0 duplicate pure domains")
 
+    bad_kws = [
+        f"{t},{v}" for t, v, _ in rr_parsed
+        if t == "DOMAIN-KEYWORD" and v.lower() in ("stun", "usage")
+    ]
+    if bad_kws:
+        fail(f"Overly broad keywords still in Reject_Rules.list: {bad_kws}", errors)
+    else:
+        ok("Reject_Rules.list: no overly broad keywords (stun/usage)")
+
     # 6. Apple.list full coverage + no-resolve check
     apple_parsed = sync_and_build.parse_classical((RULES_DIR / "Apple.list").read_text(encoding="utf-8"))
     apple_dom_must = [
@@ -209,6 +219,32 @@ def main() -> int:
         fail(f"Apple.list check failed: miss={apple_miss}, nores_bad={apple_ip_nores_bad}, has_17={('17.0.0.0/8' in apple_cidrs)}, has_v6={('2403:300::/32' in apple_cidrs)}", errors)
     else:
         ok("Apple.list: full coverage & all IPs have no-resolve")
+
+    # 6b. AI.list coverage & no-resolve check
+    ai_parsed = sync_and_build.parse_classical((RULES_DIR / "AI.list").read_text(encoding="utf-8"))
+    ai_dom_must = [
+        "chatgpt.com",
+        "api.openai.com",
+        "oaiusercontent.com",
+        "claude.ai",
+        "claude.com",
+        "claudeusercontent.com",
+        "gemini.google.com",
+        "aistudio.google.com",
+        "antigravity.google",
+        "grok.com",
+        "x.ai",
+        "cursor.sh",
+        "perplexity.ai",
+    ]
+    ai_miss = [d for d in ai_dom_must if not domain_matches_rules(d, ai_parsed)]
+    ai_ip_asn = [(t, v, f) for t, v, f in ai_parsed if t in ("IP-CIDR", "IP-CIDR6", "IP-ASN")]
+    ai_nores_bad = [f"{t},{v},{f}" for t, v, f in ai_ip_asn if "no-resolve" not in f]
+    ai_asns = {v for t, v, _ in ai_ip_asn if t == "IP-ASN"}
+    if ai_miss or ai_nores_bad or "399358" not in ai_asns:
+        fail(f"AI.list check failed: miss={ai_miss}, nores_bad={ai_nores_bad[:5]}, has_asn_399358={('399358' in ai_asns)}", errors)
+    else:
+        ok(f"AI.list: full coverage & all {len(ai_ip_asn)} IP/ASN rules have no-resolve")
 
     # 7. Lan.list & Lan_IP.list check
     lan_parsed = sync_and_build.parse_classical((RULES_DIR / "Lan.list").read_text(encoding="utf-8"))

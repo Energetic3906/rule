@@ -370,8 +370,6 @@ payload:
   - DOMAIN-KEYWORD,applog-hl.fqnovel.com
   - DOMAIN-KEYWORD,googleads
   - DOMAIN-KEYWORD,omgmtaw
-  - DOMAIN-KEYWORD,stun
-  - DOMAIN-KEYWORD,usage
   - DOMAIN-WILDCARD,*-default.ixigua.com
   - DOMAIN-WILDCARD,*novelapp.ixigua.com
   - DOMAIN-WILDCARD,ads*-normal*.zijieapi.com

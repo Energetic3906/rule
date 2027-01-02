@@ -1,8 +1,8 @@
 #########################################
 # Reject_Rules
 # Keywords, wildcards, processes, and no-resolve IPs.
-# Updated: 2027-01-02T05:51:17Z
-# Total: 252
+# Updated: 2027-01-02T06:35:44Z
+# Total: 250
 # Sources:
 #   - SukkaW/Surge List/non_ip/reject.conf
 #   - adblock.list
@@ -151,7 +151,6 @@ DOMAIN-KEYWORD,smetricsadobe.
 DOMAIN-KEYWORD,snalytics.
 DOMAIN-KEYWORD,somniture.
 DOMAIN-KEYWORD,srepdata.
-DOMAIN-KEYWORD,stun
 DOMAIN-KEYWORD,sunnimiq
 DOMAIN-KEYWORD,telemetry.officeapps.live.com
 DOMAIN-KEYWORD,thegreatesthits.
@@ -173,7 +172,6 @@ DOMAIN-KEYWORD,trksvg.business.
 DOMAIN-KEYWORD,trksvg.gbm.
 DOMAIN-KEYWORD,trksvg.sustainablefinance.
 DOMAIN-KEYWORD,umeng
-DOMAIN-KEYWORD,usage
 DOMAIN-KEYWORD,utiq.
 DOMAIN-KEYWORD,wxsnsdy
 DOMAIN-KEYWORD,zymerget
