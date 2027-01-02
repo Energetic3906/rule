@@ -14,6 +14,7 @@ payload:
   - DOMAIN-SUFFIX,adapi.shouji.360.cn
   - DOMAIN-SUFFIX,adash-c.m.taobao.com
   - DOMAIN-SUFFIX,adash-emas.cn-hangzhou.aliyuncs.com
+  - DOMAIN-SUFFIX,adim.pinduoduo.com
   - DOMAIN-SUFFIX,adjust.com
   - DOMAIN-SUFFIX,adm.leju.sina.com.cn
   - DOMAIN-SUFFIX,admarvel.com
@@ -34,6 +35,7 @@ payload:
   - DOMAIN-SUFFIX,adss.yahoo.com
   - DOMAIN-SUFFIX,adstream.123.sogoucdn.com
   - DOMAIN-SUFFIX,adtrace.online
+  - DOMAIN-SUFFIX,adtrack.qianwen.com
   - DOMAIN-SUFFIX,al.autohome.com.cn
   - DOMAIN-SUFFIX,aliunion.cn.yahoo.com
   - DOMAIN-SUFFIX,alog.umeng.com
@@ -331,6 +333,7 @@ payload:
   - DOMAIN-SUFFIX,tuia.cn
   - DOMAIN-SUFFIX,tz.sec.xiaomi.com
   - DOMAIN-SUFFIX,ujscdn.com
+  - DOMAIN-SUFFIX,unet.quark.cn
   - DOMAIN-SUFFIX,uop.umeng.com
   - DOMAIN-SUFFIX,update.minipage.2345.com
   - DOMAIN-SUFFIX,urchin.lstat.youku.com

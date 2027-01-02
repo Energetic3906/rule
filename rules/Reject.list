@@ -1,8 +1,8 @@
 #########################################
 # Reject
 # Adblock domain ruleset.
-# Updated: 2027-01-02T06:47:54Z
-# Total: 157050
+# Updated: 2027-01-02T08:17:35Z
+# Total: 157053
 # Sources:
 #   - SukkaW/Surge List/domainset/reject.conf
 #   - adblock.list
@@ -5747,6 +5747,7 @@ DOMAIN-SUFFIX,adhub.porcino-kinoko.workers.dev
 DOMAIN-SUFFIX,adhudg.nec-lavie.jp
 DOMAIN-SUFFIX,adhvmdroulpif.website
 DOMAIN-SUFFIX,adi.ni.com
+DOMAIN-SUFFIX,adim.pinduoduo.com
 DOMAIN-SUFFIX,adimage.bwton.com
 DOMAIN-SUFFIX,adimages.sina.com.hk
 DOMAIN-SUFFIX,adimg.deviantart.net
@@ -6445,6 +6446,7 @@ DOMAIN-SUFFIX,adtrack.kireibiz.jp
 DOMAIN-SUFFIX,adtrack.loracle.jp
 DOMAIN-SUFFIX,adtrack.maisonlexia.com
 DOMAIN-SUFFIX,adtrack.ovotaris.com
+DOMAIN-SUFFIX,adtrack.qianwen.com
 DOMAIN-SUFFIX,adtrack.quark.cn
 DOMAIN-SUFFIX,adtrack.xiaojukeji.com
 DOMAIN-SUFFIX,adtracker.jpchd.veraxen.com
@@ -147541,6 +147543,7 @@ DOMAIN-SUFFIX,uneheabmusewm.website
 DOMAIN-SUFFIX,unenoteunjour.fr
 DOMAIN-SUFFIX,unequalbrake.com
 DOMAIN-SUFFIX,unequaltrail.com
+DOMAIN-SUFFIX,unet.quark.cn
 DOMAIN-SUFFIX,unfacedrummage.cfd
 DOMAIN-SUFFIX,unfairgenelullaby.com
 DOMAIN-SUFFIX,unfairrennet.rest

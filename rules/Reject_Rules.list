@@ -1,7 +1,7 @@
 #########################################
 # Reject_Rules
 # Keywords, wildcards, processes, and no-resolve IPs.
-# Updated: 2027-01-02T06:47:54Z
+# Updated: 2027-01-02T08:17:35Z
 # Total: 250
 # Sources:
 #   - SukkaW/Surge List/non_ip/reject.conf
