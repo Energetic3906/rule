@@ -1,0 +1,108 @@
+{
+  "updated_at": "2027-01-02T04:28:06Z",
+  "sources": {
+    "List/domainset/reject.conf": {
+      "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/reject.conf",
+      "count": 156940,
+      "sha256": "fa15863393fe0713adf2ab4ee18ee466e76a10328309f7a2b3c305830b607d1d"
+    },
+    "List/non_ip/reject.conf": {
+      "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/reject.conf",
+      "count": 377,
+      "sha256": "e35d7d685c4bdf41d92fbe798fa5c61b4658b69438dc69f689c716b94951c1b5"
+    },
+    "List/non_ip/reject-drop.conf": {
+      "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/reject-drop.conf",
+      "count": 31,
+      "sha256": "f5444d929f077e69fa2669e8778d899c173d737cdb55cb26f95f48803bc5fb54"
+    },
+    "List/non_ip/reject-no-drop.conf": {
+      "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/reject-no-drop.conf",
+      "count": 51,
+      "sha256": "50011577451a8ea2418dec9a83a43f6d3447e2fbc9960c3d2c20c3ae5e407725"
+    },
+    "List/ip/reject.conf": {
+      "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/ip/reject.conf",
+      "count": 780,
+      "sha256": "313124d1ead6dafadad17238c406416bdd83745518c11d65c73dafd880099a5a"
+    },
+    "List/non_ip/apple_services.conf": {
+      "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf",
+      "count": 29,
+      "sha256": "9ff472834c727716cb4903d2fa30370e7a0f14bb1d40c84c4ce5438e38c6fd12"
+    },
+    "List/non_ip/apple_cn.conf": {
+      "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_cn.conf",
+      "count": 9,
+      "sha256": "dab7ab087fa610067ac0c936ba9a27dde6a1a0a8d8580c3b8fb2933e78a4c815"
+    },
+    "List/non_ip/apple_intelligence.conf": {
+      "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_intelligence.conf",
+      "count": 5,
+      "sha256": "f154b0909bb142758839d02ef916c263200ff76dd88bc5d45751d6585d934eb9"
+    },
+    "List/ip/apple_services.conf": {
+      "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/ip/apple_services.conf",
+      "count": 10,
+      "sha256": "18ff4d0cdc62713c14b0bb260714dd1357c077af206d4f60e15325a1e9733974"
+    },
+    "List/non_ip/lan.conf": {
+      "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/lan.conf",
+      "count": 49,
+      "sha256": "4180d9c0df2436828a6e0b550e3a0e57b4cd3e2de79cfc56f70271998dcec5ee"
+    },
+    "List/ip/lan.conf": {
+      "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/ip/lan.conf",
+      "count": 11,
+      "sha256": "a8bf5ca4c5efbb8faafcf5e012319b9df183093aa1d39dfe3f339be95d7a69b2"
+    },
+    "apple.china.conf": {
+      "url": "https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/apple.china.conf",
+      "count": 161,
+      "sha256": "5b85e3febd8067233d86483299f257806428b5d520c65e3da3c0ce9465568f64"
+    }
+  },
+  "outputs": {
+    "Reject_Drop.list": {
+      "count": 30,
+      "sha256": "265103eb00cfeb631ab5ad529075081530e7f4b639b45836fd4c291a12f557ba"
+    },
+    "Reject_NoDrop.list": {
+      "count": 50,
+      "sha256": "53ab05dba5e036848dbe23777d0af97f4fef47fb101e6f2ec08d1b91298aae71"
+    },
+    "Reject.list": {
+      "count": 157050,
+      "sha256": "284d58b3e2f57a65e50386890ac64e6ef7b02635c3388f96d7ff86e07a73e00f"
+    },
+    "Reject_Rules.list": {
+      "count": 252,
+      "sha256": "ad813f7cc4c14eac3b79893ee4ff63cf855340abca1e843f6a2e31f1de6a2fbe"
+    },
+    "Reject_IP.list": {
+      "count": 780,
+      "sha256": "950a9ea17f63c4eea0937de1d3c5539b54af1f461fbcfc85e16e781d530eb2cd"
+    },
+    "Apple.list": {
+      "count": 77,
+      "sha256": "be7490007b5761a5b39ae5d2a909b22261b00510a1c148b98bcf629aa594f0d6"
+    },
+    "Apple_AI.list": {
+      "count": 5,
+      "sha256": "836d7592a96ca2739d7ec79697d54da8191087cebc73e620e9cf9a5e090a26ee"
+    },
+    "Apple_CN.list": {
+      "count": 9,
+      "sha256": "46dc31268371c7f99f273555d2b94a9f1eaf54ee9fcafffa969066b2bfa48cb6"
+    },
+    "Lan.list": {
+      "count": 53,
+      "sha256": "f8025ced86da4e7d9d0934332e3ef8a4dfdfc6f8b8e601ff11bdb10bd0ba6eeb"
+    },
+    "Lan_IP.list": {
+      "count": 15,
+      "sha256": "79375c4e694989b96830a645734b14cf13c87ce346c377d37366e7f0e3801c84"
+    }
+  },
+  "warnings": []
+}

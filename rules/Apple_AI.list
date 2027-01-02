@@ -1,0 +1,14 @@
+#########################################
+# Apple Intelligence Override List
+# Optional override placed before Apple.list when Apple defaults to DIRECT.
+# Updated: 2027-01-02T04:28:06Z
+# Total: 5
+# Sources:
+#   - SukkaW/Surge List/non_ip/apple_intelligence.conf
+# License: AGPL-3.0 (derived from SukkaW/Surge)
+#########################################
+DOMAIN,apple-relay.apple.com
+DOMAIN,apple-relay.cloudflare.com
+DOMAIN,apple-relay.fastly-edge.com
+DOMAIN,cp4.cloudflare.com
+DOMAIN,gspe1-ssl.ls.apple.com

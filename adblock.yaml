@@ -1,15 +1,9 @@
 payload:
-  - AND,((DOMAIN-SUFFIX,biliapi.net),(DOMAIN-KEYWORD,pcdn))
-  - DOMAIN-KEYWORD,applog-hl.fqnovel.com
-  - DOMAIN-KEYWORD,googleads
-  - DOMAIN-KEYWORD,omgmtaw
-  - DOMAIN-KEYWORD,stun
-  - DOMAIN-KEYWORD,usage
-  - DOMAIN-REGEX,.*-default\.ixigua\.com
-  - DOMAIN-REGEX,.*novelapp\.ixigua\.com
-  - DOMAIN-REGEX,ads.*-normal.*\.zijieapi\.com
-  - DOMAIN-REGEX,p*-ad-sign\.byteimg\.com
+  - DOMAIN,is.snssdk.com
+  - DOMAIN,mercury.jd.com
+  - DOMAIN,sf3-ttcdn-tos.pstatp.com
   - DOMAIN-SUFFIX,1vag.com
+  - DOMAIN-SUFFIX,7littlemen.com
   - DOMAIN-SUFFIX,account.sogou.com
   - DOMAIN-SUFFIX,accounts.livechatinc.com
   - DOMAIN-SUFFIX,activate.wip3.adobe.com
@@ -20,11 +14,13 @@ payload:
   - DOMAIN-SUFFIX,adapi.shouji.360.cn
   - DOMAIN-SUFFIX,adash-c.m.taobao.com
   - DOMAIN-SUFFIX,adash-emas.cn-hangzhou.aliyuncs.com
+  - DOMAIN-SUFFIX,adjust.com
   - DOMAIN-SUFFIX,adm.leju.sina.com.cn
   - DOMAIN-SUFFIX,admarvel.com
   - DOMAIN-SUFFIX,ads-api.videojj.com
   - DOMAIN-SUFFIX,ads.bssdl.kugou.com
   - DOMAIN-SUFFIX,ads.linkedin.com
+  - DOMAIN-SUFFIX,ads.openai.com
   - DOMAIN-SUFFIX,ads.yahoo.com
   - DOMAIN-SUFFIX,ads5-normal-hl.zijieapi.com
   - DOMAIN-SUFFIX,adsame.com
@@ -44,18 +40,23 @@ payload:
   - DOMAIN-SUFFIX,alookweb.com
   - DOMAIN-SUFFIX,alot4you.tech
   - DOMAIN-SUFFIX,amdcopen.m.taobao.com
+  - DOMAIN-SUFFIX,ams.dd.myapp.com
   - DOMAIN-SUFFIX,analytics.gologin.com
   - DOMAIN-SUFFIX,analytics.query.yahoo.com
   - DOMAIN-SUFFIX,analytics.yahoo.com
   - DOMAIN-SUFFIX,analyze.lemurbrowser.com
   - DOMAIN-SUFFIX,androidgo.duapp.com
   - DOMAIN-SUFFIX,api-iam.intercom.io
+  - DOMAIN-SUFFIX,api-preview.open.ai.xiaomi.com
+  - DOMAIN-SUFFIX,api-staging.miai.srv
   - DOMAIN-SUFFIX,api.cpu.baidu.com
   - DOMAIN-SUFFIX,api.cupid.iqiyi.com
   - DOMAIN-SUFFIX,api.game.letvstore.com
+  - DOMAIN-SUFFIX,api.installer.xiaomi.com
   - DOMAIN-SUFFIX,api.itaoxiaoshuo.com
   - DOMAIN-SUFFIX,api.kingdata.ksyun.com
   - DOMAIN-SUFFIX,api.mobula.sdk.duapps.com
+  - DOMAIN-SUFFIX,api.segment.io
   - DOMAIN-SUFFIX,api.statsig.com
   - DOMAIN-SUFFIX,api.tuisong.baidu.com
   - DOMAIN-SUFFIX,apk.shouji.koowo.com
@@ -70,6 +71,7 @@ payload:
   - DOMAIN-SUFFIX,beacon.tingyun.com
   - DOMAIN-SUFFIX,beap-bc.yahoo.com
   - DOMAIN-SUFFIX,byteorge.com
+  - DOMAIN-SUFFIX,bzr.openai.com
   - DOMAIN-SUFFIX,c.biz.weibo.com
   - DOMAIN-SUFFIX,c.l.qq.com
   - DOMAIN-SUFFIX,c.wcpt.biz.weibo.com
@@ -77,6 +79,7 @@ payload:
   - DOMAIN-SUFFIX,capndr.com
   - DOMAIN-SUFFIX,ccc.sys.miui.com
   - DOMAIN-SUFFIX,cdn.livechatinc.com
+  - DOMAIN-SUFFIX,cdn.segment.com
   - DOMAIN-SUFFIX,cdn.ynuf.aliapp.org
   - DOMAIN-SUFFIX,cdn.zampdsp.com
   - DOMAIN-SUFFIX,channel.fanxing.kugou.com
@@ -89,6 +92,11 @@ payload:
   - DOMAIN-SUFFIX,cytron.videojj.com
   - DOMAIN-SUFFIX,cytroncdn.videojj.com
   - DOMAIN-SUFFIX,d.clkservice.youdao.com
+  - DOMAIN-SUFFIX,data.mistat.india.xiaomi.com
+  - DOMAIN-SUFFIX,data.mistat.intl.xiaomi.com
+  - DOMAIN-SUFFIX,data.mistat.rus.xiaomi.com
+  - DOMAIN-SUFFIX,data.mistat.xiaomi.com
+  - DOMAIN-SUFFIX,datadoghq.com
   - DOMAIN-SUFFIX,dcw.hdswgc.com
   - DOMAIN-SUFFIX,dd713.bj.bcebos.com
   - DOMAIN-SUFFIX,demdex.net
@@ -104,6 +112,7 @@ payload:
   - DOMAIN-SUFFIX,duomeng.cn
   - DOMAIN-SUFFIX,e.qq.com
   - DOMAIN-SUFFIX,e.v02u9.cn
+  - DOMAIN-SUFFIX,eff.qq.com
   - DOMAIN-SUFFIX,epro.sogou.com
   - DOMAIN-SUFFIX,eq.10jqka.com.cn
   - DOMAIN-SUFFIX,ereg.wip3.adobe.com
@@ -129,11 +138,11 @@ payload:
   - DOMAIN-SUFFIX,gemini.yahoo.com
   - DOMAIN-SUFFIX,geo.yahoo.com
   - DOMAIN-SUFFIX,gg.stargame.com
-  - DOMAIN-SUFFIX,go-mpulse
   - DOMAIN-SUFFIX,go-mpulse.net
   - DOMAIN-SUFFIX,go.xxxjmp.com
   - DOMAIN-SUFFIX,googleadsserving.cn
   - DOMAIN-SUFFIX,growingio.com
+  - DOMAIN-SUFFIX,gshdw.cyou
   - DOMAIN-SUFFIX,hotchat-im.iqiyi.com
   - DOMAIN-SUFFIX,houtai.2345.cn
   - DOMAIN-SUFFIX,huodong.ios.shouji.360.cn
@@ -169,7 +178,6 @@ payload:
   - DOMAIN-SUFFIX,livew.l.qq.com
   - DOMAIN-SUFFIX,locdrop.query.yahoo.com
   - DOMAIN-SUFFIX,log.aliyuncs.com
-  - DOMAIN-SUFFIX,log.avlyun.sec.intl.miui.com
   - DOMAIN-SUFFIX,log.interest.mix.sina.com.cn
   - DOMAIN-SUFFIX,log.kuwo.cn
   - DOMAIN-SUFFIX,log.mix.sina.com.cn
@@ -207,6 +215,7 @@ payload:
   - DOMAIN-SUFFIX,mtrace.qq.com
   - DOMAIN-SUFFIX,news.l.qq.com
   - DOMAIN-SUFFIX,nl.notice.iqiyi.com
+  - DOMAIN-SUFFIX,notify.sec.miui.com
   - DOMAIN-SUFFIX,noxagile.duapp.com
   - DOMAIN-SUFFIX,omgmta1.qq.com
   - DOMAIN-SUFFIX,open.kuaishouzt.com
@@ -227,8 +236,10 @@ payload:
   - DOMAIN-SUFFIX,pgdt.ugdtimg.com
   - DOMAIN-SUFFIX,pglstatp-toutiao.com
   - DOMAIN-SUFFIX,pixel.wp.com
+  - DOMAIN-SUFFIX,pkoplink.com
   - DOMAIN-SUFFIX,plat.videojj.com
   - DOMAIN-SUFFIX,porn.to
+  - DOMAIN-SUFFIX,preview-api-middle.transfer.sec.miui.com
   - DOMAIN-SUFFIX,ps.dev.360.cn
   - DOMAIN-SUFFIX,ptcdwm.com
   - DOMAIN-SUFFIX,pv.alert.autohome.com.cn
@@ -248,6 +259,7 @@ payload:
   - DOMAIN-SUFFIX,referee.xiaohongshu.com
   - DOMAIN-SUFFIX,rjgw.theta.sogou.com
   - DOMAIN-SUFFIX,rom.pt.miui.srv
+  - DOMAIN-SUFFIX,roxybrowser.cn
   - DOMAIN-SUFFIX,rs.sinajs.cn
   - DOMAIN-SUFFIX,rtbasia.com
   - DOMAIN-SUFFIX,rtbrenab.com
@@ -273,24 +285,32 @@ payload:
   - DOMAIN-SUFFIX,song.fanxing.kugou.com
   - DOMAIN-SUFFIX,spider-tracker.xiaohongshu.com
   - DOMAIN-SUFFIX,stadig.ifeng.com
+  - DOMAIN-SUFFIX,staging-api-middle.transfer.sec.miui.com
+  - DOMAIN-SUFFIX,staging-api.transfer.sec.miui.com
+  - DOMAIN-SUFFIX,staging.api.transfer.search.miui.srv
   - DOMAIN-SUFFIX,stat.ws.126.net
   - DOMAIN-SUFFIX,static.ts.360.com
   - DOMAIN-SUFFIX,staticadm.leju.sina.com.cn
   - DOMAIN-SUFFIX,statsigapi.net
   - DOMAIN-SUFFIX,store.videojj.com
+  - DOMAIN-SUFFIX,stream.feedcoopapi.com
   - DOMAIN-SUFFIX,stripchat.com
   - DOMAIN-SUFFIX,strp.chat
   - DOMAIN-SUFFIX,sugar.zhihu.com
   - DOMAIN-SUFFIX,sutraf.com
   - DOMAIN-SUFFIX,szbdyd.com
   - DOMAIN-SUFFIX,t.l.qq.com
+  - DOMAIN-SUFFIX,t1.market.xiaomi.com
   - DOMAIN-SUFFIX,talkingdata.com
   - DOMAIN-SUFFIX,talkingdata.net
   - DOMAIN-SUFFIX,taps.net
+  - DOMAIN-SUFFIX,tdid.m.qq.com
   - DOMAIN-SUFFIX,tf.360.cn
   - DOMAIN-SUFFIX,tg.jifen.2345.com
   - DOMAIN-SUFFIX,tmfsdk.m.qq.com
+  - DOMAIN-SUFFIX,tmfsdk4.m.qq.com
   - DOMAIN-SUFFIX,tmfsdktcp.m.qq.com
+  - DOMAIN-SUFFIX,tmfsdktcpv4.m.qq.com
   - DOMAIN-SUFFIX,tnc3-aliec2.zijieapi.com
   - DOMAIN-SUFFIX,tnc3-alisc1.zijieapi.com
   - DOMAIN-SUFFIX,tnc3-bjlgy.zijieapi.com
@@ -305,7 +325,9 @@ payload:
   - DOMAIN-SUFFIX,track.uc.cn
   - DOMAIN-SUFFIX,tracker.appadhoc.com
   - DOMAIN-SUFFIX,tracker.xiaomixiaoai.com
+  - DOMAIN-SUFFIX,tracking.india.miui.com
   - DOMAIN-SUFFIX,tracking.miui.com
+  - DOMAIN-SUFFIX,tracking.rus.miui.com
   - DOMAIN-SUFFIX,tuia.cn
   - DOMAIN-SUFFIX,tz.sec.xiaomi.com
   - DOMAIN-SUFFIX,ujscdn.com
@@ -333,7 +355,6 @@ payload:
   - DOMAIN-SUFFIX,x.da.hunantv.com
   - DOMAIN-SUFFIX,x1.da.hunantv.com
   - DOMAIN-SUFFIX,xlmc.sec.miui.com
-  - DOMAIN-SUFFIX,xp.apple.com
   - DOMAIN-SUFFIX,xpe.cxaerp.com
   - DOMAIN-SUFFIX,xs.houyi.baofeng.net
   - DOMAIN-SUFFIX,y.da.hunantv.com
@@ -346,14 +367,26 @@ payload:
   - DOMAIN-SUFFIX,zog.link
   - DOMAIN-SUFFIX,zz.bdstatic.com
   - DOMAIN-SUFFIX,zzy1.quyaoya.com
-  - DOMAIN,is.snssdk.com
-  - DOMAIN,mercury.jd.com
-  - DOMAIN,sf3-ttcdn-tos.pstatp.com
-  - IP-CIDR,124.222.170.76/32,no-resolve
+  - DOMAIN-KEYWORD,applog-hl.fqnovel.com
+  - DOMAIN-KEYWORD,googleads
+  - DOMAIN-KEYWORD,omgmtaw
+  - DOMAIN-KEYWORD,stun
+  - DOMAIN-KEYWORD,usage
+  - DOMAIN-WILDCARD,*-default.ixigua.com
+  - DOMAIN-WILDCARD,*novelapp.ixigua.com
+  - DOMAIN-WILDCARD,ads*-normal*.zijieapi.com
+  - DOMAIN-WILDCARD,browser-intake-*datadoghq.*
+  - DOMAIN-WILDCARD,p*-ad-sign.byteimg.com
+  - AND,((DOMAIN-SUFFIX,biliapi.net),(DOMAIN-KEYWORD,pcdn))
   - PROCESS-NAME,com.miui.guardprovider
   - PROCESS-NAME,com.miui.packageinstaller
-  - PROCESS-NAME,PixPin.exe
+  - PROCESS-NAME,com.mobiletools.systemhelper
+  - PROCESS-NAME,com.mobiletools.systemhelper:remote
   - PROCESS-NAME,SogouInput
   - PROCESS-NAME,SogouServices
   - PROCESS-NAME,SogouTaskManager
   - PROCESS-NAME,uTools.exe
+  - IP-CIDR,120.241.190.227/32,no-resolve
+  - IP-CIDR,124.222.170.76/32,no-resolve
+  - IP-CIDR,14.18.175.81/32,no-resolve
+  - IP-CIDR,61.241.44.59/32,no-resolve
