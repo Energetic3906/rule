@@ -1,13 +1,12 @@
 #########################################
-# Unified Apple All-in-One List
-# Full coverage (services + CDN + CN + Apple Intelligence + processes + IPv4/IPv6 with no-resolve) for region switching / gift cards.
-# Updated: 2027-01-02T04:38:38Z
+# Apple
+# Apple all-in-one ruleset.
+# Updated: 2027-01-02T04:46:17Z
 # Total: 77
 # Sources:
-#   - SukkaW/Surge List/non_ip/apple_{services,cn,intelligence}.conf
-#   - SukkaW/Surge List/ip/apple_services.conf
-#   - https://raw.githubusercontent.com/felixonmars/dnsmasq-china-list/master/apple.china.conf
-# License: AGPL-3.0 (derived from SukkaW/Surge) + dnsmasq-china-list
+#   - SukkaW/Surge
+#   - felixonmars/dnsmasq-china-list
+# License: AGPL-3.0 / WTFPL
 #########################################
 DOMAIN,api.smoot.apple.cn
 DOMAIN,apple-relay.cloudflare.com

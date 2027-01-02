@@ -1,12 +1,12 @@
 #########################################
-# Unified Reject-Drop List
-# High-frequency storming telemetry (use REJECT-DROP). Whitelist deducted.
-# Updated: 2027-01-02T04:38:38Z
+# Reject_Drop
+# High-frequency telemetry (REJECT-DROP).
+# Updated: 2027-01-02T04:46:17Z
 # Total: 30
 # Sources:
 #   - SukkaW/Surge List/non_ip/reject-drop.conf
 #   - white.list
-# License: AGPL-3.0 (derived from SukkaW/Surge)
+# License: AGPL-3.0
 #########################################
 DOMAIN,aepxlg.adobe.com
 DOMAIN,api.segment.io

@@ -1,13 +1,13 @@
 #########################################
-# Unified Reject Complex Rules
-# Keywords, wildcards, processes, HTTPDNS no-resolve IPs, and forced-block domains not in Reject.list.
-# Updated: 2027-01-02T04:38:38Z
+# Reject_Rules
+# Keywords, wildcards, processes, and no-resolve IPs.
+# Updated: 2027-01-02T04:46:17Z
 # Total: 252
 # Sources:
 #   - SukkaW/Surge List/non_ip/reject.conf
 #   - adblock.list
 #   - white.list
-# License: AGPL-3.0 (derived from SukkaW/Surge)
+# License: AGPL-3.0
 #########################################
 DOMAIN,api-js.mixpanel.com
 DOMAIN,api.iterable.com

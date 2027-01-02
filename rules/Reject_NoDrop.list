@@ -1,12 +1,12 @@
 #########################################
-# Unified Reject-NoDrop List
-# PCDN blocking rules (use REJECT-NO-DROP / REJECT). Whitelist deducted.
-# Updated: 2027-01-02T04:38:38Z
+# Reject_NoDrop
+# PCDN blocking ruleset (REJECT-NO-DROP).
+# Updated: 2027-01-02T04:46:17Z
 # Total: 50
 # Sources:
 #   - SukkaW/Surge List/non_ip/reject-no-drop.conf
 #   - white.list
-# License: AGPL-3.0 (derived from SukkaW/Surge)
+# License: AGPL-3.0
 #########################################
 DOMAIN,livewebbs2pcdn.msstatic.com
 DOMAIN,qn-cdnfile1pcdn.msstatic.com

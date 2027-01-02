@@ -1,12 +1,11 @@
 #########################################
-# Unified LAN Domain List
-# Reserved TLDs, router domains, AS112 reverse DNS, plus ts.net / miwifi.com / QQ localhost.
-# Updated: 2027-01-02T04:38:38Z
+# Lan
+# LAN and reserved domains.
+# Updated: 2027-01-02T04:46:17Z
 # Total: 53
 # Sources:
 #   - SukkaW/Surge List/non_ip/lan.conf
-#   - custom extras
-# License: AGPL-3.0 (derived from SukkaW/Surge)
+# License: AGPL-3.0
 #########################################
 DOMAIN,aterm.me
 DOMAIN,console.gl-inet.com

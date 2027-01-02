@@ -1,11 +1,11 @@
 #########################################
-# Unified Reject IP/ASN List
-# Bogus-NXDOMAIN and botnet C2 IPs/ASNs. Place after all domain rules.
-# Updated: 2027-01-02T04:38:38Z
+# Reject_IP
+# Rejected IPs and ASNs.
+# Updated: 2027-01-02T04:46:17Z
 # Total: 780
 # Sources:
 #   - SukkaW/Surge List/ip/reject.conf
-# License: AGPL-3.0 (derived from SukkaW/Surge)
+# License: AGPL-3.0
 #########################################
 IP-CIDR,0.0.0.0/24
 IP-CIDR,1.0.218.230/32

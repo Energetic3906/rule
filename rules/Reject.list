@@ -1,13 +1,13 @@
 #########################################
-# Unified Reject Domain List
-# Pure DOMAIN/DOMAIN-SUFFIX adblock list (no DNS resolution). Merged with adblock.list, deducted white.list & Reject_NoDrop conflicts.
-# Updated: 2027-01-02T04:38:38Z
+# Reject
+# Adblock domain ruleset.
+# Updated: 2027-01-02T04:46:17Z
 # Total: 157050
 # Sources:
 #   - SukkaW/Surge List/domainset/reject.conf
 #   - adblock.list
 #   - white.list
-# License: AGPL-3.0 (derived from SukkaW/Surge)
+# License: AGPL-3.0
 #########################################
 DOMAIN,1oavsblobprodcus350.blob.core.windows.net
 DOMAIN,2016.sina.cn

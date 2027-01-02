@@ -1,11 +1,11 @@
 #########################################
-# Apple China Services Override List
-# Optional DIRECT override (GCBD iCloud CN & CN Maps only; does NOT affect store.apple.com gift cards).
-# Updated: 2027-01-02T04:38:38Z
+# Apple_CN
+# Apple China mainland services.
+# Updated: 2027-01-02T04:46:17Z
 # Total: 9
 # Sources:
 #   - SukkaW/Surge List/non_ip/apple_cn.conf
-# License: AGPL-3.0 (derived from SukkaW/Surge)
+# License: AGPL-3.0
 #########################################
 DOMAIN,api.smoot.apple.cn
 DOMAIN,appleintelligencefeedback.care.apple.com
