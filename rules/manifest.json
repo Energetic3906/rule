@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T04:56:57Z",
+  "updated_at": "2027-01-02T05:27:13Z",
   "sources": {
     "List/domainset/reject.conf": {
       "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/reject.conf",
@@ -96,8 +96,8 @@
       "sha256": "46dc31268371c7f99f273555d2b94a9f1eaf54ee9fcafffa969066b2bfa48cb6"
     },
     "Lan.list": {
-      "count": 53,
-      "sha256": "f8025ced86da4e7d9d0934332e3ef8a4dfdfc6f8b8e601ff11bdb10bd0ba6eeb"
+      "count": 48,
+      "sha256": "d2c7d8d53f54779d5ef8278bab6f19aebb5f927fb2ea089e747a5c8403da6986"
     },
     "Lan_IP.list": {
       "count": 15,

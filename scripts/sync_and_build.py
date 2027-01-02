@@ -55,13 +55,16 @@ APPLE_CDN_EXCLUDES = {
     "push.apple.com",
 }
 
-# Extra high-value LAN domains missing from Sukka non_ip/lan.conf
+# Extra router domains missing from Sukka non_ip/lan.conf
 LAN_EXTRA_SUFFIXES = [
-    "ts.net",
     "miwifi.com",
-    "localhost.ptlogin2.qq.com",
-    "localhost.work.weixin.qq.com",
 ]
+
+# Publicly resolvable non-router domains to omit from Lan.list
+LAN_EXCLUDE_DOMAINS = {
+    "plex.direct",
+    "ui.direct",
+}
 
 # Extra standard reserved IP ranges (explicitly NOT including 198.18.0.0/15 Fake-IP!)
 LAN_EXTRA_IPV4 = [
@@ -462,11 +465,12 @@ def main() -> int:
 
     manifest_outputs: dict[str, Any] = dict(prev_manifest.get("outputs", {}))
 
-    # Synchronize adblock.yaml from adblock.list (transition compatibility, 0 drift)
+    # Synchronize rules/adblock.yaml from adblock.list (transition compatibility, 0 drift)
+    RULES_DIR.mkdir(parents=True, exist_ok=True)
     ad_yaml_sorted = sort_rule_lines(ad_yaml_payload)
     yaml_text = "payload:\n" + "".join(f"  - {item}\n" for item in ad_yaml_sorted)
-    (ROOT / "adblock.yaml").write_text(yaml_text, encoding="utf-8", newline="\n")
-    print(f"[WRITE] adblock.yaml: {len(ad_yaml_sorted)} rules (auto-synced from adblock.list)")
+    (RULES_DIR / "adblock.yaml").write_text(yaml_text, encoding="utf-8", newline="\n")
+    print(f"[WRITE] rules/adblock.yaml: {len(ad_yaml_sorted)} rules (auto-synced from adblock.list)")
 
     # Helper to check required group keys
     def have_all(keys: list[str]) -> bool:
@@ -740,10 +744,13 @@ def main() -> int:
         lan_doms: set[str] = set()
         lan_sufs: set[str] = set(LAN_EXTRA_SUFFIXES)
         for rtype, val, _ in parse_classical(fetched["List/non_ip/lan.conf"]):
+            d = norm_domain(val)
+            if d in LAN_EXCLUDE_DOMAINS:
+                continue
             if rtype == "DOMAIN":
-                lan_doms.add(norm_domain(val))
+                lan_doms.add(d)
             elif rtype == "DOMAIN-SUFFIX":
-                lan_sufs.add(norm_domain(val))
+                lan_sufs.add(d)
         clean_lan_doms, clean_lan_sufs = dedupe_domains(lan_doms, lan_sufs)
         lan_lines = sort_rule_lines(
             [f"DOMAIN,{d}" for d in clean_lan_doms] + [f"DOMAIN-SUFFIX,{s}" for s in clean_lan_sufs]
@@ -802,7 +809,7 @@ def main() -> int:
         if lan_ip_lines_clean:
             (staging / "Lan_IP.txt").write_text("\n".join(lan_ip_lines_clean) + "\n", encoding="utf-8", newline="\n")
             print(f"[STAGE] {staging / 'Lan_IP.txt'}: {len(lan_ip_lines_clean)} entries")
-        geosite_path = ROOT / "geosite.list"
+        geosite_path = RULES_DIR / "geosite.list"
         if geosite_path.exists():
             geo_mrs = [
                 f"+.{l.split(',', 1)[1].strip().lower()}"

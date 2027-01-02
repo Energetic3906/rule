@@ -22,6 +22,7 @@ import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+RULES_DIR = ROOT / "rules"
 
 GAOYIFAN_V4_URLS = [
     "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists/china.txt",
@@ -157,8 +158,9 @@ def main() -> int:
     final_v4 = exclude_networks(merged_v4, ex_v4)
     final_v6 = exclude_networks(merged_v6, ex_v6)
 
-    out_v4 = ROOT / "all_cn.txt"
-    out_v6 = ROOT / "all_cn_ipv6.txt"
+    RULES_DIR.mkdir(parents=True, exist_ok=True)
+    out_v4 = RULES_DIR / "all_cn.txt"
+    out_v6 = RULES_DIR / "all_cn_ipv6.txt"
 
     if not args.no_drop_guard:
         check_drop_guard(len(final_v4), out_v4, 2500, "all_cn.txt")

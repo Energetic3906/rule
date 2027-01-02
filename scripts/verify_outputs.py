@@ -68,6 +68,13 @@ def main() -> int:
     errors: list[str] = []
 
     # 1. File existence, minimum counts, no HTML
+    ROOT_OLD_FILES = ("all_cn.txt", "all_cn_ipv6.txt", "CN-ip-cidr.mrs", "Country.mmdb", "geosite.list", "adblock.yaml")
+    leftovers = [f for f in ROOT_OLD_FILES if (ROOT / f).exists()]
+    if leftovers:
+        fail(f"Legacy auto-built files still in root: {leftovers}", errors)
+    else:
+        ok("Root directory clean (no legacy auto-built files)")
+
     expected_mins = {
         RULES_DIR / "Reject_Drop.list": 15,
         RULES_DIR / "Reject_NoDrop.list": 20,
@@ -77,12 +84,12 @@ def main() -> int:
         RULES_DIR / "Apple.list": 60,
         RULES_DIR / "Apple_AI.list": 4,
         RULES_DIR / "Apple_CN.list": 8,
-        RULES_DIR / "Lan.list": 50,
+        RULES_DIR / "Lan.list": 45,
         RULES_DIR / "Lan_IP.list": 15,
-        ROOT / "all_cn.txt": 3000,
-        ROOT / "all_cn_ipv6.txt": 1000,
-        ROOT / "geosite.list": 4000,
-        ROOT / "adblock.yaml": 300,
+        RULES_DIR / "all_cn.txt": 3000,
+        RULES_DIR / "all_cn_ipv6.txt": 1000,
+        RULES_DIR / "geosite.list": 4000,
+        RULES_DIR / "adblock.yaml": 300,
     }
     for path, min_cnt in expected_mins.items():
         if not path.exists():
@@ -113,7 +120,7 @@ def main() -> int:
 
     # 3. Validate all CIDR syntax in rules/*.list and all_cn*.txt
     cidr_bad = []
-    for p in list(sorted(RULES_DIR.glob("*.list"))) + [ROOT / "all_cn.txt", ROOT / "all_cn_ipv6.txt"]:
+    for p in list(sorted(RULES_DIR.glob("*.list"))) + [RULES_DIR / "all_cn.txt", RULES_DIR / "all_cn_ipv6.txt"]:
         if not p.exists():
             continue
         for l in read_rules(p):
@@ -205,21 +212,31 @@ def main() -> int:
 
     # 7. Lan.list & Lan_IP.list check
     lan_parsed = sync_and_build.parse_classical((RULES_DIR / "Lan.list").read_text(encoding="utf-8"))
-    lan_miss = [d for d in ("home.arpa", "internal", "ts.net", "miwifi.com", "local", "plex.direct") if not domain_matches_rules(d, lan_parsed)]
+    lan_miss = [d for d in ("home.arpa", "internal", "miwifi.com", "local", "router.asus.com", "tplogin.cn") if not domain_matches_rules(d, lan_parsed)]
+    lan_unexpected = [d for d in ("ts.net", "localhost.ptlogin2.qq.com", "localhost.work.weixin.qq.com", "plex.direct", "ui.direct") if domain_matches_rules(d, lan_parsed)]
     lan_ip_parsed = sync_and_build.parse_classical((RULES_DIR / "Lan_IP.list").read_text(encoding="utf-8"))
     lan_ip_set = {v for t, v, _ in lan_ip_parsed if t in ("IP-CIDR", "IP-CIDR6")}
     lan_ip_must = {"240.0.0.0/4", "255.255.255.255/32", "ff00::/8", "::/128", "10.0.0.0/8", "192.168.0.0/16"}
     fakeip_net = ipaddress.ip_network("198.18.0.0/15")
     lan_has_fakeip = [v for t, v, _ in lan_ip_parsed if t == "IP-CIDR" and ipaddress.ip_network(v).overlaps(fakeip_net)]
     lan_has_nores = [f"{t},{v}" for t, v, f in lan_ip_parsed if "no-resolve" in f]
-    if lan_miss or not lan_ip_must.issubset(lan_ip_set) or lan_has_fakeip or lan_has_nores:
-        fail(f"LAN check failed: lan_miss={lan_miss}, ip_miss={lan_ip_must - lan_ip_set}, fakeip={lan_has_fakeip}, nores={lan_has_nores}", errors)
+    if lan_miss or lan_unexpected or not lan_ip_must.issubset(lan_ip_set) or lan_has_fakeip or lan_has_nores:
+        fail(f"LAN check failed: lan_miss={lan_miss}, lan_unexpected={lan_unexpected}, ip_miss={lan_ip_must - lan_ip_set}, fakeip={lan_has_fakeip}, nores={lan_has_nores}", errors)
     else:
         ok("Lan.list & Lan_IP.list: complete reserved blocks, no Fake-IP overlap, no no-resolve")
 
+    # Binary artifacts size checks
+    for bpath, min_bytes in ((RULES_DIR / "CN-ip-cidr.mrs", 10_000), (RULES_DIR / "Country.mmdb", 50_000)):
+        if not bpath.exists():
+            fail(f"Missing binary file: {bpath.relative_to(ROOT)}", errors)
+        elif bpath.stat().st_size < min_bytes:
+            fail(f"{bpath.relative_to(ROOT)} size {bpath.stat().st_size} < {min_bytes}", errors)
+        else:
+            ok(f"{bpath.relative_to(ROOT)}: {bpath.stat().st_size} bytes (>= {min_bytes})")
+
     # 8. CN IP quality check (v4 + v6)
-    cn4 = [ipaddress.ip_network(l) for l in read_rules(ROOT / "all_cn.txt")]
-    cn6 = [ipaddress.ip_network(l) for l in read_rules(ROOT / "all_cn_ipv6.txt")]
+    cn4 = [ipaddress.ip_network(l) for l in read_rules(RULES_DIR / "all_cn.txt")]
+    cn6 = [ipaddress.ip_network(l) for l in read_rules(RULES_DIR / "all_cn_ipv6.txt")]
     excl_94 = ipaddress.ip_network("94.118.188.0/23")
     cmi_hk = ipaddress.ip_address("223.118.0.1")
     alidns = ipaddress.ip_address("223.5.5.5")
@@ -276,11 +293,11 @@ def main() -> int:
             net = ipaddress.ip_network(val.strip(), strict=False)
             ad_expected.append(f"{'IP-CIDR' if net.version == 4 else 'IP-CIDR6'},{net},no-resolve")
     ad_expected_sorted = sync_and_build.sort_rule_lines(ad_expected)
-    yaml_lines = [l.strip()[2:].strip() for l in (ROOT / "adblock.yaml").read_text(encoding="utf-8").splitlines() if l.strip().startswith("- ")]
+    yaml_lines = [l.strip()[2:].strip() for l in (RULES_DIR / "adblock.yaml").read_text(encoding="utf-8").splitlines() if l.strip().startswith("- ")]
     if yaml_lines != ad_expected_sorted:
-        fail(f"adblock.yaml mismatch: yaml={len(yaml_lines)} vs expected={len(ad_expected_sorted)}", errors)
+        fail(f"rules/adblock.yaml mismatch: yaml={len(yaml_lines)} vs expected={len(ad_expected_sorted)}", errors)
     else:
-        ok(f"adblock.yaml synced with adblock.list ({len(yaml_lines)} rules)")
+        ok(f"rules/adblock.yaml synced with adblock.list ({len(yaml_lines)} rules)")
 
     if errors:
         print(f"\nVERIFICATION FAILED with {len(errors)} error(s).")

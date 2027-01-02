@@ -1,8 +1,8 @@
 #########################################
 # Lan
 # LAN and reserved domains.
-# Updated: 2027-01-02T04:56:57Z
-# Total: 53
+# Updated: 2027-01-02T05:27:13Z
+# Total: 48
 # Sources:
 #   - SukkaW/Surge List/non_ip/lan.conf
 # License: AGPL-3.0
@@ -45,10 +45,7 @@ DOMAIN-SUFFIX,internal
 DOMAIN-SUFFIX,lan
 DOMAIN-SUFFIX,local
 DOMAIN-SUFFIX,localdomain
-DOMAIN-SUFFIX,localhost.ptlogin2.qq.com
-DOMAIN-SUFFIX,localhost.work.weixin.qq.com
 DOMAIN-SUFFIX,miwifi.com
-DOMAIN-SUFFIX,plex.direct
 DOMAIN-SUFFIX,router
 DOMAIN-SUFFIX,routerlogin.com
 DOMAIN-SUFFIX,routerlogin.net
@@ -58,5 +55,3 @@ DOMAIN-SUFFIX,tplinkplclogin.net
 DOMAIN-SUFFIX,tplinkrepeater.net
 DOMAIN-SUFFIX,tplinkwifi.net
 DOMAIN-SUFFIX,tplogin.cn
-DOMAIN-SUFFIX,ts.net
-DOMAIN-SUFFIX,ui.direct

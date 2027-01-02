@@ -63,8 +63,8 @@ jobs:
     - name: Convert CN-ip-cidr.txt to MRS and MMDB
       run: |
         source .venv/bin/activate
-        mihomo convert-ruleset ipcidr text CN-ip-cidr.txt CN-ip-cidr.mrs
-        python3 convert_to_mmdb.py CN-ip-cidr.txt Country.mmdb
+        mihomo convert-ruleset ipcidr text CN-ip-cidr.txt rules/CN-ip-cidr.mrs
+        python3 scripts/convert_to_mmdb.py CN-ip-cidr.txt rules/Country.mmdb
 
     - name: Build geosite.list
       run: |
@@ -97,7 +97,7 @@ jobs:
       run: |
         git config --local user.name "github-actions[bot]"
         git config --local user.email "101653181+github-actions[bot]@users.noreply.github.com"
-        git add all_cn.txt all_cn_ipv6.txt CN-ip-cidr.mrs Country.mmdb geosite.list adblock.yaml rules/
+        git add rules/
 
         commit_message="Update rules, mrs, mmdb and geosite on ${BUILDTIME}"
 

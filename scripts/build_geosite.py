@@ -216,7 +216,7 @@ def build_geosite(dnsmasq_text: str, ranks: dict[str, int], extract_root) -> tup
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build geosite.list")
-    parser.add_argument("--output", type=pathlib.Path, default=ROOT / "geosite.list")
+    parser.add_argument("--output", type=pathlib.Path, default=ROOT / "rules" / "geosite.list")
     parser.add_argument("--mrs-input", type=pathlib.Path, default=None, help="Optional Mihomo domain text output")
     args = parser.parse_args()
 
@@ -237,6 +237,7 @@ def main() -> int:
         raise RuntimeError(f"[GUARD] Filtered geosite count too low: {len(domains)}")
 
     out_lines = [f"DOMAIN-SUFFIX,{d}" for d in domains]
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text("\n".join(out_lines) + "\n", encoding="utf-8", newline="\n")
     print(f"[DONE] geosite: {len(domains)} domains (excluded {excluded_count}) -> {args.output}")
 
