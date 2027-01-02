@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Build clean Mainland China IPv4/IPv6 CIDR lists using pure Python stdlib.
+Build Mainland China IPv4/IPv6 CIDR lists using pure Python stdlib.
 
-Sources (Scheme 2 - high coverage without ispip.clang.cn pollution):
-- IPv4: gaoyifan/china-operator-ip (china.txt) U chnroutes2 (optional fallback) - EXCLUDE_IPS
+Sources:
+- IPv4: gaoyifan/china-operator-ip (china.txt) U chnroutes2 - EXCLUDE_IPS
 - IPv6: gaoyifan/china-operator-ip (china6.txt) - EXCLUDE_IPS
 
 Outputs:
 - all_cn.txt (IPv4 CIDRs)
 - all_cn_ipv6.txt (IPv6 CIDRs)
-- Optional --out-combined <path> (combined IPv4 + IPv6 CIDRs for mrs/mmdb build)
+- Optional --out-combined <path> (combined IPv4 + IPv6 CIDRs)
 """
 from __future__ import annotations
 

@@ -6,9 +6,6 @@ Build geosite.list (CN domains for DNS routing only).
 Data sources:
 - felixonmars/dnsmasq-china-list (accelerated-domains.china.conf)
 - Cisco Umbrella Top 1M (top-1m.csv.zip)
-
-Fixes the previous leading-dot substring bug so bare root domains
-like `bigolive.tv`, `imolive.tv`, `tiktokrow-cdn.com` are properly excluded.
 """
 from __future__ import annotations
 

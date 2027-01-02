@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Sync upstream rulesets (Sukka 4-tier failover + direct dnsmasq-china-list apple.china.conf),
-merge local `white.list` and `adblock.list`, deduplicate, remove client-incompatible syntax,
-and emit unified cross-client `rules/*.list` files (+ synchronized `adblock.yaml` & `manifest.json`).
+Sync upstream rulesets, merge local `white.list` and `adblock.list`,
+and emit unified `rules/*.list` (+ synchronized `adblock.yaml` & `manifest.json`).
 
-Pure Python stdlib (no third-party dependencies).
+Pure Python stdlib.
 """
 from __future__ import annotations
 
@@ -505,10 +504,10 @@ def main() -> int:
         write_list(
             RULES_DIR / "Reject_Drop.list",
             drop_lines,
-            "Unified Reject-Drop List",
-            "High-frequency storming telemetry (use REJECT-DROP). Whitelist deducted.",
+            "Reject_Drop",
+            "High-frequency telemetry (REJECT-DROP).",
             ["SukkaW/Surge List/non_ip/reject-drop.conf", "white.list"],
-            "AGPL-3.0 (derived from SukkaW/Surge)",
+            "AGPL-3.0",
             now_iso,
             manifest_outputs,
         )
@@ -540,10 +539,10 @@ def main() -> int:
         write_list(
             RULES_DIR / "Reject_NoDrop.list",
             nodrop_lines,
-            "Unified Reject-NoDrop List",
-            "PCDN blocking rules (use REJECT-NO-DROP / REJECT). Whitelist deducted.",
+            "Reject_NoDrop",
+            "PCDN blocking ruleset (REJECT-NO-DROP).",
             ["SukkaW/Surge List/non_ip/reject-no-drop.conf", "white.list"],
-            "AGPL-3.0 (derived from SukkaW/Surge)",
+            "AGPL-3.0",
             now_iso,
             manifest_outputs,
         )
@@ -571,10 +570,10 @@ def main() -> int:
         write_list(
             RULES_DIR / "Reject.list",
             reject_lines,
-            "Unified Reject Domain List",
-            "Pure DOMAIN/DOMAIN-SUFFIX adblock list (no DNS resolution). Merged with adblock.list, deducted white.list & Reject_NoDrop conflicts.",
+            "Reject",
+            "Adblock domain ruleset.",
             ["SukkaW/Surge List/domainset/reject.conf", "adblock.list", "white.list"],
-            "AGPL-3.0 (derived from SukkaW/Surge)",
+            "AGPL-3.0",
             now_iso,
             manifest_outputs,
         )
@@ -618,10 +617,10 @@ def main() -> int:
         write_list(
             RULES_DIR / "Reject_Rules.list",
             rr_lines,
-            "Unified Reject Complex Rules",
-            "Keywords, wildcards, processes, HTTPDNS no-resolve IPs, and forced-block domains not in Reject.list.",
+            "Reject_Rules",
+            "Keywords, wildcards, processes, and no-resolve IPs.",
             ["SukkaW/Surge List/non_ip/reject.conf", "adblock.list", "white.list"],
-            "AGPL-3.0 (derived from SukkaW/Surge)",
+            "AGPL-3.0",
             now_iso,
             manifest_outputs,
         )
@@ -639,10 +638,10 @@ def main() -> int:
         write_list(
             RULES_DIR / "Reject_IP.list",
             rip_lines,
-            "Unified Reject IP/ASN List",
-            "Bogus-NXDOMAIN and botnet C2 IPs/ASNs. Place after all domain rules.",
+            "Reject_IP",
+            "Rejected IPs and ASNs.",
             ["SukkaW/Surge List/ip/reject.conf"],
-            "AGPL-3.0 (derived from SukkaW/Surge)",
+            "AGPL-3.0",
             now_iso,
             manifest_outputs,
         )
@@ -702,34 +701,33 @@ def main() -> int:
         write_list(
             RULES_DIR / "Apple.list",
             apple_lines,
-            "Unified Apple All-in-One List",
-            "Full coverage (services + CDN + CN + Apple Intelligence + processes + IPv4/IPv6 with no-resolve) for region switching / gift cards.",
+            "Apple",
+            "Apple all-in-one ruleset.",
             [
-                "SukkaW/Surge List/non_ip/apple_{services,cn,intelligence}.conf",
-                "SukkaW/Surge List/ip/apple_services.conf",
-                apple_cdn_source,
+                "SukkaW/Surge",
+                "felixonmars/dnsmasq-china-list",
             ],
-            "AGPL-3.0 (derived from SukkaW/Surge) + dnsmasq-china-list",
+            "AGPL-3.0 / WTFPL",
             now_iso,
             manifest_outputs,
         )
         write_list(
             RULES_DIR / "Apple_AI.list",
             sort_rule_lines(apple_ai_lines),
-            "Apple Intelligence Override List",
-            "Optional override placed before Apple.list when Apple defaults to DIRECT.",
+            "Apple_AI",
+            "Apple Intelligence ruleset.",
             ["SukkaW/Surge List/non_ip/apple_intelligence.conf"],
-            "AGPL-3.0 (derived from SukkaW/Surge)",
+            "AGPL-3.0",
             now_iso,
             manifest_outputs,
         )
         write_list(
             RULES_DIR / "Apple_CN.list",
             sort_rule_lines(apple_cn_lines),
-            "Apple China Services Override List",
-            "Optional DIRECT override (GCBD iCloud CN & CN Maps only; does NOT affect store.apple.com gift cards).",
+            "Apple_CN",
+            "Apple China mainland services.",
             ["SukkaW/Surge List/non_ip/apple_cn.conf"],
-            "AGPL-3.0 (derived from SukkaW/Surge)",
+            "AGPL-3.0",
             now_iso,
             manifest_outputs,
         )
@@ -753,10 +751,10 @@ def main() -> int:
         write_list(
             RULES_DIR / "Lan.list",
             lan_lines,
-            "Unified LAN Domain List",
-            "Reserved TLDs, router domains, AS112 reverse DNS, plus ts.net / miwifi.com / QQ localhost.",
-            ["SukkaW/Surge List/non_ip/lan.conf", "custom extras"],
-            "AGPL-3.0 (derived from SukkaW/Surge)",
+            "Lan",
+            "LAN and reserved domains.",
+            ["SukkaW/Surge List/non_ip/lan.conf"],
+            "AGPL-3.0",
             now_iso,
             manifest_outputs,
         )
@@ -783,10 +781,10 @@ def main() -> int:
         write_list(
             RULES_DIR / "Lan_IP.list",
             lan_ip_rules,
-            "Unified LAN & Reserved IP List",
-            "Private & reserved IPv4/IPv6 ranges (excludes Fake-IP 198.18.0.0/15). Place in bottom IP section.",
-            ["SukkaW/Surge List/ip/lan.conf", "RFC reserved extras (240/4, 255.255.255.255/32, ff00::/8, ::/128)"],
-            "AGPL-3.0 (derived from SukkaW/Surge)",
+            "Lan_IP",
+            "Private and reserved IPv4/IPv6 ranges.",
+            ["SukkaW/Surge List/ip/lan.conf"],
+            "AGPL-3.0",
             now_iso,
             manifest_outputs,
         )
