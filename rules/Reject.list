@@ -1,7 +1,7 @@
 #########################################
 # Unified Reject Domain List
 # Pure DOMAIN/DOMAIN-SUFFIX adblock list (no DNS resolution). Merged with adblock.list, deducted white.list & Reject_NoDrop conflicts.
-# Updated: 2027-01-02T04:28:06Z
+# Updated: 2027-01-02T04:38:38Z
 # Total: 157050
 # Sources:
 #   - SukkaW/Surge List/domainset/reject.conf

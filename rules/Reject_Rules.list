@@ -1,7 +1,7 @@
 #########################################
 # Unified Reject Complex Rules
 # Keywords, wildcards, processes, HTTPDNS no-resolve IPs, and forced-block domains not in Reject.list.
-# Updated: 2027-01-02T04:28:06Z
+# Updated: 2027-01-02T04:38:38Z
 # Total: 252
 # Sources:
 #   - SukkaW/Surge List/non_ip/reject.conf

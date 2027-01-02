@@ -1,7 +1,7 @@
 #########################################
 # Unified LAN Domain List
 # Reserved TLDs, router domains, AS112 reverse DNS, plus ts.net / miwifi.com / QQ localhost.
-# Updated: 2027-01-02T04:28:06Z
+# Updated: 2027-01-02T04:38:38Z
 # Total: 53
 # Sources:
 #   - SukkaW/Surge List/non_ip/lan.conf

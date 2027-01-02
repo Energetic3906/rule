@@ -1,7 +1,7 @@
 #########################################
 # Unified Reject-NoDrop List
 # PCDN blocking rules (use REJECT-NO-DROP / REJECT). Whitelist deducted.
-# Updated: 2027-01-02T04:28:06Z
+# Updated: 2027-01-02T04:38:38Z
 # Total: 50
 # Sources:
 #   - SukkaW/Surge List/non_ip/reject-no-drop.conf

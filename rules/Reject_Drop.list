@@ -1,7 +1,7 @@
 #########################################
 # Unified Reject-Drop List
 # High-frequency storming telemetry (use REJECT-DROP). Whitelist deducted.
-# Updated: 2027-01-02T04:28:06Z
+# Updated: 2027-01-02T04:38:38Z
 # Total: 30
 # Sources:
 #   - SukkaW/Surge List/non_ip/reject-drop.conf

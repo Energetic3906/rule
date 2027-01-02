@@ -1,7 +1,7 @@
 #########################################
 # Unified Reject IP/ASN List
 # Bogus-NXDOMAIN and botnet C2 IPs/ASNs. Place after all domain rules.
-# Updated: 2027-01-02T04:28:06Z
+# Updated: 2027-01-02T04:38:38Z
 # Total: 780
 # Sources:
 #   - SukkaW/Surge List/ip/reject.conf
