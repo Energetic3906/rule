@@ -1,7 +1,7 @@
 #########################################
 # Reject_NoDrop
 # PCDN blocking ruleset (REJECT-NO-DROP).
-# Updated: 2027-01-02T06:35:44Z
+# Updated: 2027-01-02T06:47:54Z
 # Total: 50
 # Sources:
 #   - SukkaW/Surge List/non_ip/reject-no-drop.conf
